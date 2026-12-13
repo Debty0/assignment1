@@ -1,10 +1,8 @@
 package main
 
-import (
-	"fmt"
-)
+import "assignment1/library"
 
 func main() {
-	message := "Hello"
-	fmt.Println(message)
+	lib := library.NewLibrary()
+	library.RunMenu(lib)
 }
