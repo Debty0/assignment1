@@ -1,8 +1,10 @@
 package library
 
 import (
+	"bufio"
 	"errors"
 	"fmt"
+	"os"
 	"strings"
 )
 
@@ -64,27 +66,32 @@ func (l *Library) ListAvailableBooks() []Book {
 
 func RunMenu(lib *Library) {
 	var UserChoice string
+	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
 		fmt.Println("\nLibrary")
 		fmt.Println("1. Add book  2. Borrow  3. Return  4. List available  0. Back")
 		fmt.Print("> ")
 
-		fmt.Scan(&UserChoice)
+		scanner.Scan()
+		UserChoice = scanner.Text()
 		choice := strings.TrimSpace(UserChoice)
 
 		switch choice {
 		case "1":
 			fmt.Print("ID: ")
-			fmt.Scan(&UserChoice)
+			scanner.Scan()
+			UserChoice = scanner.Text()
 			id := strings.TrimSpace(UserChoice)
 
 			fmt.Print("Title: ")
-			fmt.Scan(&UserChoice)
+			scanner.Scan()
+			UserChoice = scanner.Text()
 			title := strings.TrimSpace(UserChoice)
 
 			fmt.Print("Author: ")
-			fmt.Scan(&UserChoice)
+			scanner.Scan()
+			UserChoice = scanner.Text()
 			author := strings.TrimSpace(UserChoice)
 
 			err := lib.AddBook(Book{ID: id, Title: title, Author: author})
@@ -96,7 +103,8 @@ func RunMenu(lib *Library) {
 
 		case "2":
 			fmt.Print("ID: ")
-			fmt.Scan(&UserChoice)
+			scanner.Scan()
+			UserChoice = scanner.Text()
 			id := strings.TrimSpace(UserChoice)
 
 			if err := lib.BorrowBook(id); err != nil {
@@ -107,7 +115,8 @@ func RunMenu(lib *Library) {
 
 		case "3":
 			fmt.Print("ID: ")
-			fmt.Scan(&UserChoice)
+			scanner.Scan()
+			UserChoice = scanner.Text()
 			id := strings.TrimSpace(UserChoice)
 
 			if err := lib.ReturnBook(id); err != nil {
