@@ -1,6 +1,7 @@
 package main
 
 import (
+	"assignment1/company"
 	"assignment1/library"
 	"assignment1/shapes"
 	"fmt"
@@ -9,6 +10,7 @@ import (
 func main() {
 	lib := library.NewLibrary()
 	var choice string
+	comp := company.NewCompany()
 
 	for {
 		fmt.Println("\nMenu")
@@ -22,7 +24,7 @@ func main() {
 		case "2":
 			shapes.RunDemo()
 		case "3":
-			fmt.Println("Invalid option.")
+			company.RunMenu(comp)
 		case "4":
 			fmt.Println("Invalid option.")
 		case "0":
