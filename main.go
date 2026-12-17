@@ -1,6 +1,7 @@
 package main
 
 import (
+	"assignment1/bank"
 	"assignment1/company"
 	"assignment1/library"
 	"assignment1/shapes"
@@ -11,6 +12,12 @@ func main() {
 	lib := library.NewLibrary()
 	var choice string
 	comp := company.NewCompany()
+
+	acc := &bank.BankAccount{
+		AccountNumber: "KZ001",
+		HolderName:    "Akram",
+		Balance:       1000,
+	}
 
 	for {
 		fmt.Println("\nMenu")
@@ -26,7 +33,7 @@ func main() {
 		case "3":
 			company.RunMenu(comp)
 		case "4":
-			fmt.Println("Invalid option.")
+			bank.RunMenu(acc)
 		case "0":
 			return
 		default:
